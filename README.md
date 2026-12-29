@@ -41,10 +41,11 @@ Markdown Highlighter opens the document in its own preview, where you select tex
 
 **You need** VS Code 1.100 or newer.
 
-1. Get `markdown-highlighter.vsix`: download it from [Releases](https://github.com/soupler-oss/markdown-highlighter/releases), or [build it](#or-build-it-from-source) if the page is still empty.
-2. In VS Code, open the Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`), run **Extensions: Install from VSIX…** and choose the file.
-3. Open a `.md` file and press `Cmd+K`, then `H` (`Ctrl+K`, then `H` on Windows and Linux).
-4. Select some text and click a colour.
+1. Install [Markdown Highlighter from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=soupler-oss.markdown-highlighter), or search for `soupler-oss.markdown-highlighter` in VS Code's Extensions view.
+2. Open a `.md` file and press `Cmd+K`, then `H` (`Ctrl+K`, then `H` on Windows and Linux).
+3. Select some text and click a colour.
+
+Without the Marketplace: download `markdown-highlighter.vsix` from [Releases](https://github.com/soupler-oss/markdown-highlighter/releases/latest), then run **Extensions: Install from VSIX…** from the Command Palette.
 
 ### Or build it from source
 
@@ -53,7 +54,7 @@ With Node 22 and pnpm:
 ```bash
 git clone https://github.com/soupler-oss/markdown-highlighter.git && cd markdown-highlighter
 pnpm install
-pnpm run package     # creates markdown-highlighter.vsix; install it as in step 2
+pnpm run package     # creates markdown-highlighter.vsix; install it with "Install from VSIX…"
 ```
 
 ## What you get
@@ -111,7 +112,6 @@ It runs no background program. Closing the preview frees it, and only the extens
 
 - Highlights show only in this preview, not in VS Code's built-in one.
 - Mermaid diagrams and maths appear as source text, and code has no syntax colours.
-- Not on the VS Code Marketplace yet: install it from a release or from source.
 
 Every change arrives by pull request: a feature branch into `develop`, then a release pull request from `develop` into `main`. Only the maintainer can merge. See [Contributing](CONTRIBUTING.md).
 

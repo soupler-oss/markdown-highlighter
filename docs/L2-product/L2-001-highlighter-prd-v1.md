@@ -6,7 +6,7 @@
 | Document ID | L2-001-highlighter-prd-v1 |
 | Layer | L2 — Product |
 | Status | Final |
-| Version | v1 |
+| Version | v2 |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-29 |
 | Owner | Soupler |
@@ -80,7 +80,6 @@ What Markdown Highlighter 0.1 does, as numbered requirements. How it behaves on 
 - Highlights in VS Code's built-in preview (`L3-002` ADR-003).
 - Drawn Mermaid diagrams and maths, and colours in code.
 - Comments, sharing, syncing, export, or a list of all highlights.
-- The VS Code Marketplace.
 
 ## Related documents
 
@@ -94,4 +93,5 @@ What Markdown Highlighter 0.1 does, as numbered requirements. How it behaves on 
 
 | Version | Date | Author | Summary of changes |
 |---|---|---|---|
+| v2 | 2026-12-29 | Soupler | The Marketplace is no longer out of scope: 0.1.0 is published there. |
 | v1 | 2026-12-29 | Soupler | First version, written with release 0.1.0. |

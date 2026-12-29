@@ -2,7 +2,7 @@
   "name": "markdown-highlighter",
   "displayName": "Markdown Highlighter",
   "description": "Highlight text in a Markdown preview. Highlights are remembered, and your .md files are never changed.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "soupler-oss",
   "license": "Apache-2.0",
   "icon": "media/icon.png",

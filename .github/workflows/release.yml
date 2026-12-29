@@ -1,6 +1,7 @@
 name: Release
 
-# When the maintainer publishes a GitHub release for tag vX.Y.Z, build the extension and attach it.
+# When the maintainer publishes a GitHub release for tag vX.Y.Z, build the extension, attach it,
+# and publish the same file to the VS Code Marketplace.
 on:
   release:
     types: [published]
@@ -33,3 +34,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" markdown-highlighter.vsix --clobber
+
+  marketplace:
+    name: Publish to the Marketplace
+    needs: vsix
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Trusted Publishing: the Marketplace accepts this workflow's identity, so no token is stored.
+      id-token: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+      - name: Download the attached extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --pattern markdown-highlighter.vsix
+      - run: pnpm exec vsce publish --oidc --packagePath markdown-highlighter.vsix

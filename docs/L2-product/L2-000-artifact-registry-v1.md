@@ -25,7 +25,7 @@ Registry of every artifact in layer **L2 — Product Requirements** (personas, P
 
 | Document ID | Title | Status | Version | Owner | Last Updated |
 |---|---|---|---|---|---|
-| L2-001-highlighter-prd-v1 | Highlighter PRD | Final | v1 | Soupler | 2026-12-29 |
+| L2-001-highlighter-prd-v1 | Highlighter PRD | Final | v2 | Soupler | 2026-12-29 |
 
 ## Version history
 
