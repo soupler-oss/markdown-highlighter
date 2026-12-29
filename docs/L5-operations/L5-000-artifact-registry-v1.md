@@ -25,10 +25,10 @@ Registry of every artifact in layer **L5 — Operations & GTM** (test playbook, 
 
 | Document ID | Title | Status | Version | Owner | Last Updated |
 |---|---|---|---|---|---|
-| L5-001-feature-test-playbook-v1 | Feature Test Playbook | Final | v1 | Soupler | 2026-12-29 |
-| L5-002-test-strategy-v1 | Test Strategy | Final | v1 | Soupler | 2026-12-29 |
+| L5-001-feature-test-playbook-v1 | Feature Test Playbook | Final | v2 | Soupler | 2026-12-29 |
+| L5-002-test-strategy-v1 | Test Strategy | Final | v2 | Soupler | 2026-12-29 |
 | L5-003-performance-baseline-v1 | Performance Baseline | Final | v1 | Soupler | 2026-12-29 |
-| L5-004-user-guide-v1 | User Guide | Final | v1 | Soupler | 2026-12-29 |
+| L5-004-user-guide-v1 | User Guide | Final | v2 | Soupler | 2026-12-29 |
 
 ## Version history
 
