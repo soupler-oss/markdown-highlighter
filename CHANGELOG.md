@@ -6,8 +6,11 @@ All notable changes to Markdown Highlighter are recorded here.
 
 ## [0.1.1]
 
+### Added
+- **Open with Highlighter** in VS Code's own Markdown preview: in the right-click menu, as a button, and with `Cmd+K`, then `H`.
+
 ### Changed
-- The README explains how to install from the VS Code Marketplace.
+- The README explains every feature, command and shortcut in simple words, how to tell the two previews apart, and how to install from the VS Code Marketplace.
 - New releases are published to the Marketplace automatically.
 
 ## [0.1.0]

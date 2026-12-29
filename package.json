@@ -63,14 +63,14 @@
         "command": "markdownHighlighter.open",
         "key": "ctrl+k h",
         "mac": "cmd+k h",
-        "when": "editorLangId == markdown || activeWebviewPanelId == 'markdown.preview'"
+        "when": "editorLangId == markdown || activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || activeCustomEditorId == 'vscode.markdown.editor'"
       }
     ],
     "menus": {
       "editor/title": [
         {
           "command": "markdownHighlighter.open",
-          "when": "resourceLangId == markdown && activeWebviewPanelId != 'markdownHighlighter.preview'",
+          "when": "resourceLangId == markdown && activeWebviewPanelId != 'markdownHighlighter.preview' || activeWebviewPanelId == 'markdown.preview' || activeCustomEditorId == 'vscode.markdown.preview.editor' || activeCustomEditorId == 'vscode.markdown.editor'",
           "group": "navigation"
         }
       ],
@@ -82,6 +82,11 @@
         }
       ],
       "webview/context": [
+        {
+          "command": "markdownHighlighter.open",
+          "when": "webviewId == 'markdown.preview' || webviewId == 'vscode.markdown.preview.editor'",
+          "group": "1_highlight@1"
+        },
         {
           "command": "markdownHighlighter.highlightSelection",
           "when": "webviewId == 'markdownHighlighter.preview' && mhSelection",

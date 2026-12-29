@@ -14,7 +14,7 @@
 
 **[Usage guide](docs/L5-operations/L5-004-user-guide-v1.md)** · **[Architecture](docs/L3-architecture/L3-001-system-architecture-v1.md)** · **[Changelog](CHANGELOG.md)**
 
-[Quick start](#quick-start) · [What you get](#what-you-get) · [Where highlights live](#where-highlights-live) · [How it works](#how-it-works) · [Status](#status) · [FAQ](#faq) · [Documentation](#documentation)
+[Quick start](#quick-start) · [How to use it](#how-to-use-it) · [Commands and shortcuts](#commands-and-shortcuts) · [Good to know](#good-to-know) · [Where highlights live](#where-highlights-live) · [How it works](#how-it-works) · [Status](#status) · [FAQ](#faq) · [Documentation](#documentation)
 
 </div>
 
@@ -41,11 +41,13 @@ Markdown Highlighter opens the document in its own preview, where you select tex
 
 **You need** VS Code 1.100 or newer.
 
-1. Install [Markdown Highlighter from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=soupler-oss.markdown-highlighter), or search for `soupler-oss.markdown-highlighter` in VS Code's Extensions view.
-2. Open a `.md` file and press `Cmd+K`, then `H` (`Ctrl+K`, then `H` on Windows and Linux).
-3. Select some text and click a colour.
+1. **Install it** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=soupler-oss.markdown-highlighter), or search for `soupler-oss.markdown-highlighter` in VS Code's Extensions view.
+2. **Open your document in the highlighter.** Right-click a `.md` file in the Explorer and choose **Open with Highlighter**. The tab title now ends in **(Highlighter)**.
+3. **Highlight.** Select some text and click a colour. It is saved straight away.
 
-Without the Marketplace: download `markdown-highlighter.vsix` from [Releases](https://github.com/soupler-oss/markdown-highlighter/releases/latest), then run **Extensions: Install from VSIX…** from the Command Palette.
+> **Can't see a highlight option?** You're probably in VS Code's own Markdown preview, where highlighting isn't possible. Look at the tab title:
+> - `Preview plan.md` is VS Code's preview. Right-click in it and choose **Open with Highlighter**.
+> - `plan.md (Highlighter)` is this extension. Select text here.
 
 ### Or build it from source
 
@@ -54,21 +56,80 @@ With Node 22 and pnpm:
 ```bash
 git clone https://github.com/soupler-oss/markdown-highlighter.git && cd markdown-highlighter
 pnpm install
-pnpm run package     # creates markdown-highlighter.vsix; install it with "Install from VSIX…"
+pnpm run package     # creates markdown-highlighter.vsix
 ```
 
-## What you get
+Then run **Extensions: Install from VSIX…** from the Command Palette and choose the file. Ready-made files are under [Releases](https://github.com/soupler-oss/markdown-highlighter/releases/latest).
 
-| | |
+## How to use it
+
+### Open a document
+
+Use whichever is handy. They all open the same highlighter tab:
+
+| From | Do this |
 |---|---|
-| **Four colours** | Yellow, green, blue and pink. Click a highlight to recolour or remove it. |
-| **Any passage** | A word, a sentence, several paragraphs, list items, table cells or code. |
-| **Highlights that follow edits** | Small rewrites, re-wrapped lines and moved paragraphs are found again. |
-| **The right copy** | If a sentence appears twice, the text around it decides which one you meant. |
-| **Lost highlights** | Text that can't be found is listed at the top, to attach to new text or delete. |
-| **Relinking** | Moved a project in Finder or the terminal? One command reconnects its highlights. |
-| **Live preview** | Updates as you type, and when another program changes the file. |
-| **Safe with untrusted files** | Scripts inside a document never run. |
+| The Explorer | Right-click the file → **Open with Highlighter** |
+| The Markdown text | Click the paint can at the top right, or press `Cmd+K`, then `H` |
+| VS Code's own preview | Right-click → **Open with Highlighter**, click the paint can, or press `Cmd+K`, then `H` |
+
+On Windows and Linux, use `Ctrl` instead of `Cmd`. `Cmd+K`, then `H` means: press `Cmd+K`, let go, then press `H`.
+
+### Highlight, recolour, remove
+
+- **Highlight:** select text, then click a colour or press its key. A word, a sentence, several paragraphs, list items, table cells and code all work.
+- **Change the colour:** click the highlight and pick another one.
+- **Remove it:** click the highlight and choose **Remove**, or right-click it and choose **Remove Highlight**.
+- **Overlap them:** a small highlight inside a bigger one is drawn on top.
+
+### When the document changes
+
+You can keep editing the document, and so can other people and programs. The preview updates by itself.
+
+- **Small changes:** the highlight stays on the text, even if a few words changed or the paragraph moved.
+- **Text deleted or completely rewritten:** the highlight goes to a **Lost highlights** box at the top. There you can:
+  - select new text and click **Attach to selection** to move the highlight there;
+  - click **Delete** to remove it for good;
+  - or leave it. If the text comes back, so does the highlight.
+
+### When you move or rename a file
+
+- **In VS Code:** highlights move along with the file, if you have used the highlighter since opening that window.
+- **In Finder, the terminal or Git:** open the file in its new place, press `Cmd+Shift+P`, run **Relink Highlights** and choose the old location. If a whole folder moved, it offers to reconnect the other files too.
+
+### In two windows
+
+Open the same document in two VS Code windows and highlights made in one appear in the other within a few seconds.
+
+## Commands and shortcuts
+
+| Shortcut | What it does | Where it works |
+|---|---|---|
+| `Cmd+K`, then `H` | Opens the document in the highlighter | Markdown text, VS Code's own preview |
+| `H` or `1` | Highlights the selected text in yellow | Highlighter |
+| `2` | Green | Highlighter |
+| `3` | Blue | Highlighter |
+| `4` | Pink | Highlighter |
+| `Esc` | Closes the colour picker | Highlighter |
+
+These are in the Command Palette (`Cmd+Shift+P`):
+
+| Command | What it does |
+|---|---|
+| **Open with Highlighter** | Opens the current Markdown file in the highlighter |
+| **Highlight Selection** | Highlights the selected text in yellow. Listed only while a highlighter tab is active |
+| **Relink Highlights** | Reconnects highlights after a file was moved or renamed outside VS Code |
+
+To change a shortcut, open **Preferences: Open Keyboard Shortcuts** and search for "Markdown Highlighter". The keys `H`, `1` to `4` and `Esc` are fixed.
+
+## Good to know
+
+- Highlights show only in the highlighter, not in VS Code's own preview or in the Markdown text.
+- The file must be saved on your computer. A new, unsaved file can't be highlighted.
+- There is no undo for removing a highlight.
+- Mermaid diagrams, maths and task-list boxes appear as plain text, and code has no syntax colours.
+- Highlights are personal. They aren't shared, synced or backed up.
+- Scripts inside a document never run.
 
 ## Where highlights live
 
@@ -110,9 +171,6 @@ It runs no background program. Closing the preview frees it, and only the extens
 
 **Live**, version 0.1. Built and tested on macOS with VS Code 1.149. The unit tests also run on Linux in CI. Windows is untested.
 
-- Highlights show only in this preview, not in VS Code's built-in one.
-- Mermaid diagrams and maths appear as source text, and code has no syntax colours.
-
 Every change arrives by pull request: a feature branch into `develop`, then a release pull request from `develop` into `main`. Only the maintainer can merge. See [Contributing](CONTRIBUTING.md).
 
 ## FAQ
@@ -126,7 +184,7 @@ No. It only reads them.
 <details>
 <summary><strong>Why a separate preview, and not VS Code's own?</strong></summary>
 
-VS Code documents no way for its built-in preview to tell an extension what you selected.
+VS Code gives extensions no documented way to see what you selected in its own preview. So this extension has its own, and adds **Open with Highlighter** to VS Code's.
 </details>
 
 <details>

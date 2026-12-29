@@ -16,7 +16,7 @@ export function activate(context: vscode.ExtensionContext) {
   store = new HighlightStore();
   const active = () => [...previews.values()].find(p => p.panel.active);
   context.subscriptions.push(
-    vscode.commands.registerCommand('markdownHighlighter.open', (uri?: vscode.Uri) => open(uri)),
+    vscode.commands.registerCommand('markdownHighlighter.open', (from?: unknown) => attempt(() => openFrom(from))),
     vscode.commands.registerCommand('markdownHighlighter.relink', () => relink(active()?.uri)),
     vscode.commands.registerCommand('markdownHighlighter.highlightSelection', () => active()?.send({ type: 'command', name: 'highlight' })),
     vscode.commands.registerCommand('markdownHighlighter.removeHighlight', () => active()?.send({ type: 'command', name: 'remove' })),
@@ -46,11 +46,19 @@ async function attempt(work: () => Promise<unknown>) {
   }
 }
 
-function open(uri?: vscode.Uri) {
-  if (!uri) {
-    const input = vscode.window.tabGroups.activeTabGroup.activeTab?.input;
-    uri = vscode.window.activeTextEditor?.document.uri ?? (input instanceof vscode.TabInputText ? input.uri : undefined);
+/** Menus pass the file, a description of the page that was clicked, or nothing. */
+async function openFrom(from?: unknown) {
+  if (from instanceof vscode.Uri && from.scheme === 'file') return open(from);
+  const input = vscode.window.tabGroups.activeTabGroup.activeTab?.input;
+  if (input instanceof vscode.TabInputText || input instanceof vscode.TabInputCustom) return open(input.uri);
+  if (input instanceof vscode.TabInputWebview && input.viewType.endsWith('markdown.preview')) {
+    // VS Code's own preview doesn't say which file it shows, but it can open that file.
+    await vscode.commands.executeCommand('markdown.showSource');
   }
+  open(vscode.window.activeTextEditor?.document.uri);
+}
+
+function open(uri?: vscode.Uri) {
   if (!uri || uri.scheme !== 'file') {
     void vscode.window.showInformationMessage('Open a saved Markdown file first, then choose "Open with Highlighter".');
     return;
