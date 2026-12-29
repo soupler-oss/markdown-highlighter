@@ -6,7 +6,7 @@
 | Document ID | L4-002-release-runbook-v1 |
 | Layer | L4 — Infrastructure & Deployment |
 | Status | Final |
-| Version | v1 |
+| Version | v2 |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-29 |
 | Owner | Soupler |
@@ -37,14 +37,22 @@ Only an organization admin can merge, and only through a pull request (`.github/
 2. Run the playbook (`L5-001`) and the end-to-end checks (`L5-002`).
 3. Merge to `develop`, then open the `develop` → `main` pull request titled `release: vX.Y.Z` and merge it.
 4. Publish a GitHub release on `main` with the tag `vX.Y.Z`.
-5. The `Release` workflow checks that the tag matches `package.json`, tests, builds, and attaches `markdown-highlighter.vsix`.
-6. Download the attached file, install it and open a document.
+5. The `Release` workflow checks that the tag matches `package.json`, tests, builds, and attaches `markdown-highlighter.vsix`. It then publishes that same file to the VS Code Marketplace.
+6. When the Marketplace has verified it, install it from there and open a document.
 
 ## 3 · If a release is bad
 
 Publish a new patch version. Never move a published tag. Readers can go back by installing an older `.vsix`: it leaves highlights files with a newer `version` alone.
 
-⚠️ GAP: publishing to the VS Code Marketplace isn't set up. It needs a publisher account named `soupler-oss`, or another name in `package.json`.
+On the Marketplace, never choose **Remove**: the extension's name could never be used again.
+
+## 4 · The Marketplace
+
+- The publisher is `soupler-oss`, managed at <https://marketplace.visualstudio.com/manage>. Its ID is permanent and must match `publisher` in `package.json`.
+- The workflow signs in with Trusted Publishing, so no token is stored. The policy is on the publisher's **Trusted Publishing** tab: owner `soupler-oss`, repository `markdown-highlighter`, workflow `release.yml`, no environment. Renaming the workflow file breaks it.
+- If publishing fails, fix the cause and re-run the failed job. The `.vsix` attached to the release can also be uploaded by hand on the publisher page.
+
+⚠️ GAP: 0.1.0 was uploaded by hand, so automatic publishing is unproven until the next release.
 
 ## Related documents
 
@@ -57,4 +65,5 @@ Publish a new patch version. Never move a published tag. Readers can go back by 
 
 | Version | Date | Author | Summary of changes |
 |---|---|---|---|
+| v2 | 2026-12-29 | Soupler | Publishing to the VS Code Marketplace, by hand for 0.1.0 and by the workflow from now on. |
 | v1 | 2026-12-29 | Soupler | First version, written with release 0.1.0. |

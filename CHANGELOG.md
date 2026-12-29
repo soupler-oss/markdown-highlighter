@@ -4,6 +4,12 @@ All notable changes to Markdown Highlighter are recorded here.
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Changed
+- The README explains how to install from the VS Code Marketplace.
+- New releases are published to the Marketplace automatically.
+
 ## [0.1.0]
 
 The first version.
