@@ -6,7 +6,7 @@
 | Document ID | L2-001-highlighter-prd-v1 |
 | Layer | L2 — Product |
 | Status | Final |
-| Version | v1 |
+| Version | v3 |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-29 |
 | Owner | Soupler |
@@ -74,13 +74,13 @@ What Markdown Highlighter 0.1 does, as numbered requirements. How it behaves on 
 | VIEW-03 | Text appears before highlights are looked for, and looking never blocks the page | Must |
 | VIEW-04 | Nothing in a document can run a script | Must |
 | VIEW-05 | Closing it leaves no extra process, and memory levels off over repeated use | Must |
+| VIEW-06 | It can be opened from the Explorer, a Markdown editor, and VS Code's own preview by button, right-click menu and shortcut | Must |
 
 ## 7 · Not in 0.1
 
 - Highlights in VS Code's built-in preview (`L3-002` ADR-003).
 - Drawn Mermaid diagrams and maths, and colours in code.
 - Comments, sharing, syncing, export, or a list of all highlights.
-- The VS Code Marketplace.
 
 ## Related documents
 
@@ -94,4 +94,6 @@ What Markdown Highlighter 0.1 does, as numbered requirements. How it behaves on 
 
 | Version | Date | Author | Summary of changes |
 |---|---|---|---|
+| v3 | 2026-12-29 | Soupler | Added VIEW-06: readers looked for highlighting in VS Code's own preview. |
+| v2 | 2026-12-29 | Soupler | The Marketplace is no longer out of scope: 0.1.0 is published there. |
 | v1 | 2026-12-29 | Soupler | First version, written with release 0.1.0. |

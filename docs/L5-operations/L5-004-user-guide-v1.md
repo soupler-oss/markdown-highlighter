@@ -6,7 +6,7 @@
 | Document ID | L5-004-user-guide-v1 |
 | Layer | L5 — Operations & GTM |
 | Status | Final |
-| Version | v1 |
+| Version | v2 |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-29 |
 | Owner | Soupler |
@@ -23,9 +23,11 @@ How to use Markdown Highlighter, start to finish. The `README.md` is the short v
 
 Any of these opens the highlighter preview:
 
-- Press `Cmd+K`, then `H` (`Ctrl+K`, then `H` on Windows and Linux) in a Markdown editor.
-- Click the paint can at the top right of a Markdown editor.
 - Right-click a `.md` file in the Explorer and choose **Open with Highlighter**.
+- In a Markdown editor, click the paint can at the top right, or press `Cmd+K`, then `H` (`Ctrl+K`, then `H` on Windows and Linux).
+- In VS Code's own Markdown preview, right-click and choose **Open with Highlighter**, click the paint can, or use the same shortcut.
+
+**Check the tab title.** `plan.md (Highlighter)` is the highlighter. `Preview plan.md` is VS Code's own preview, where text can't be highlighted.
 
 The preview updates while you edit the document, and reopens by itself if it was open when you quit VS Code.
 
@@ -76,6 +78,8 @@ Highlights for documents outside your home folder are in `~/.highlights/_outside
 
 | What you see | What to do |
 |---|---|
+| **No way to highlight selected text** | The tab is VS Code's own preview. Right-click in it and choose **Open with Highlighter**. |
+| **"Open a saved Markdown file first"** | Save the file on your computer, then open it again. |
 | **"The highlights file is damaged or from a newer version"** | The file was left untouched. Update the extension if you use a newer one elsewhere. Otherwise fix the JSON file named in the message, or move it away to start again for that document. |
 | **"Another window is still saving"** | Try again. If it stays, delete the `.lock` file next to the highlights file named in the message. |
 | **Highlights missing after moving a project** | [Relink them](#4--when-a-document-is-moved-or-renamed). |
@@ -93,4 +97,5 @@ Highlights for documents outside your home folder are in `~/.highlights/_outside
 
 | Version | Date | Author | Summary of changes |
 |---|---|---|---|
+| v2 | 2026-12-29 | Soupler | How to tell the two previews apart, and opening the highlighter from VS Code's own preview. |
 | v1 | 2026-12-29 | Soupler | First version, written with release 0.1.0. |

@@ -6,7 +6,7 @@
 | Document ID | L5-001-feature-test-playbook-v1 |
 | Layer | L5 — Operations & GTM |
 | Status | Final |
-| Version | v1 |
+| Version | v2 |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-29 |
 | Owner | Soupler |
@@ -50,6 +50,10 @@ Use a document you can edit, with a few paragraphs, a list and a table.
 - **Steps and expected results**: open the same document in two windows, and highlight something different in each → within a few seconds both show both, without clicking anything.
 - **Automated checks**: `scripts/walkthrough.mjs`, and `test/store.test.ts` for simultaneous saves.
 
+### Feature: Opening from VS Code's own preview — VIEW-06
+- **Steps and expected results**: open VS Code's preview of a document, in a tab, to the side, and with **Reopen Editor With…**. In each, use the paint can, then right-click → **Open with Highlighter**, then `Cmd+K`, `H` → the same document opens in the highlighter every time.
+- **Automated checks**: `scripts/walkthrough.mjs`.
+
 ### Feature: Untrusted documents — VIEW-04
 - **Steps and expected results**: open a document containing `<script>` and `<img src=x onerror=…>` → nothing runs.
 - **Automated checks**: `scripts/e2e.mjs`.
@@ -71,4 +75,5 @@ Use a document you can edit, with a few paragraphs, a list and a table.
 
 | Version | Date | Author | Summary of changes |
 |---|---|---|---|
+| v2 | 2026-12-29 | Soupler | Added opening from VS Code's own preview. |
 | v1 | 2026-12-29 | Soupler | First version, written with release 0.1.0. Replaces the generated skeleton. |

@@ -1,6 +1,6 @@
 // The L5-001 walk-through, done with real mouse and keyboard input on the packaged extension.
 // Uses a throwaway home folder and profile. The groups don't depend on each other,
-// so run them at the same time. Usage: node scripts/walkthrough.mjs <empty work folder> edit|move|windows
+// so run them at the same time. Usage: node scripts/walkthrough.mjs <empty work folder> edit|move|windows|previews
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { promises as fs } from 'node:fs';
@@ -9,7 +9,7 @@ import { _electron } from 'playwright-core';
 
 const work = path.resolve(process.argv[2]);
 const group = process.argv[3];
-assert.ok(['edit', 'move', 'windows'].includes(group), 'Choose edit, move or windows');
+assert.ok(['edit', 'move', 'windows', 'previews'].includes(group), 'Choose edit, move, windows or previews');
 const home = path.join(work, 'h');
 const ws = path.join(home, 'ht');
 const store = path.join(home, '.highlights/ht');
@@ -236,6 +236,38 @@ try {
     await shows(f, ['green:The new logo is ready for review.']);
     assert.equal(early.length, 1, 'highlights did not return until the offer was answered');
   });
+
+  // From each kind of VS Code's own preview: the button, the right-click menu and the shortcut.
+  if (group === 'previews') for (const [kind, command] of [['in a tab', 'Markdown: Open Preview'], ['to the side', 'Markdown: Open Preview to the Side'], ['instead of the text', 'View: Reopen Editor With...']]) {
+    for (const way of ['button', 'menu', 'shortcut']) await test(`${kind}: ${way}`, async () => {
+      await win.keyboard.press('Meta+K');
+      await win.keyboard.press('Meta+W');
+      await until('tabs closed', async () => (await win.locator('.tab').count()) === 0);
+      await row(win, 'docs').waitFor();
+      if (!(await row(win, 'plan.md').count())) await row(win, 'docs').click();
+      await row(win, 'plan.md').dblclick();
+      await win.waitForSelector('.tab.active[data-resource-name="plan.md"]');
+      await win.click('.monaco-editor .view-lines');
+      await quickInput(win, 'Meta+Shift+P', command);
+      if (kind === 'instead of the text') {
+        const choice = win.locator('.quick-input-list .monaco-list-row', { hasText: 'Markdown Preview' }).first();
+        await choice.click();
+      }
+      const g = await until('VS Code preview', async () => {
+        for (const x of win.frames()) if (await x.evaluate(() => !document.querySelector('#content') && [...document.querySelectorAll('p')].some(p => p.textContent.includes('The launch'))).catch(() => false)) return x;
+      });
+      await win.waitForTimeout(500);
+      const where = await at(g, await g.evaluate(() => { const b = [...document.querySelectorAll('p')].find(p => p.textContent.includes('The launch')).getBoundingClientRect(); return { x: b.left + 20, y: b.top + b.height / 2 }; }));
+      await win.mouse.click(where.x, where.y, way === 'menu' ? { button: 'right' } : {});
+      if (way === 'menu') await win.locator('.monaco-menu .action-label', { hasText: 'Open with Highlighter' }).click();
+      else if (way === 'button') await win.locator('.editor-group-container.active .editor-actions .action-label[aria-label*="Open with Highlighter"]').click();
+      else { await win.keyboard.press('Meta+K'); await win.keyboard.press('h'); }
+      await until('our tab', async () => (await win.locator('.tab.active', { hasText: 'plan.md (Highlighter)' }).count()) === 1);
+      f = await frame(win, 'launch');
+      await drag(win, f, 'The launch');
+      await win.keyboard.press('Escape');
+    });
+  }
 
   if (group === 'windows') await test('5 two windows', async () => {
     const one = win;
