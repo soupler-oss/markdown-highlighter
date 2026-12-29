@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/soupler-oss/markdown-highlighter/security/advisories/new
+    about: Never in public. Report it privately, as described in SECURITY.md.
+  - name: Usage guide
+    url: https://github.com/soupler-oss/markdown-highlighter/blob/main/docs/L5-operations/L5-004-user-guide-v1.md
+    about: Shortcuts, lost highlights, relinking and troubleshooting.

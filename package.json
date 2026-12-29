@@ -1,0 +1,126 @@
+{
+  "name": "markdown-highlighter",
+  "displayName": "Markdown Highlighter",
+  "description": "Highlight text in a Markdown preview. Highlights are remembered, and your .md files are never changed.",
+  "version": "0.1.0",
+  "publisher": "soupler-oss",
+  "license": "Apache-2.0",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soupler-oss/markdown-highlighter.git"
+  },
+  "homepage": "https://github.com/soupler-oss/markdown-highlighter#readme",
+  "bugs": {
+    "url": "https://github.com/soupler-oss/markdown-highlighter/issues"
+  },
+  "keywords": [
+    "markdown",
+    "highlight",
+    "annotate",
+    "preview",
+    "reading"
+  ],
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onWebviewPanel:markdownHighlighter.preview"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownHighlighter.open",
+        "title": "Open with Highlighter",
+        "category": "Markdown Highlighter",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "markdownHighlighter.relink",
+        "title": "Relink Highlights",
+        "category": "Markdown Highlighter"
+      },
+      {
+        "command": "markdownHighlighter.highlightSelection",
+        "title": "Highlight Selection",
+        "category": "Markdown Highlighter"
+      },
+      {
+        "command": "markdownHighlighter.removeHighlight",
+        "title": "Remove Highlight",
+        "category": "Markdown Highlighter"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "markdownHighlighter.open",
+        "key": "ctrl+k h",
+        "mac": "cmd+k h",
+        "when": "editorLangId == markdown || activeWebviewPanelId == 'markdown.preview'"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markdownHighlighter.open",
+          "when": "resourceLangId == markdown && activeWebviewPanelId != 'markdownHighlighter.preview'",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "markdownHighlighter.open",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@50"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "markdownHighlighter.highlightSelection",
+          "when": "webviewId == 'markdownHighlighter.preview' && mhSelection",
+          "group": "1_highlight@1"
+        },
+        {
+          "command": "markdownHighlighter.removeHighlight",
+          "when": "webviewId == 'markdownHighlighter.preview' && mhHighlight",
+          "group": "1_highlight@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "markdownHighlighter.highlightSelection",
+          "when": "activeWebviewPanelId == 'markdownHighlighter.preview'"
+        },
+        {
+          "command": "markdownHighlighter.removeHighlight",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm typecheck && node scripts/test.mjs",
+    "package": "pnpm build && vsce package --no-dependencies --baseImagesUrl https://raw.githubusercontent.com/soupler-oss/markdown-highlighter/main --baseContentUrl https://github.com/soupler-oss/markdown-highlighter/blob/main -o markdown-highlighter.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.100.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "dompurify": "^3.5.2",
+    "esbuild": "^0.28.2",
+    "markdown-it": "^15.2.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "pnpm@9.15.9"
+}
