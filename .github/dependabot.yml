@@ -14,4 +14,9 @@ updates:
     ignore:
       # Has to match the oldest VS Code version in package.json, not the newest.
       - dependency-name: "@types/vscode"
+      # Tied to Node 22, which CI uses. Remove both when the project moves to a newer Node.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vscode/test-electron"
+        update-types: ["version-update:semver-major"]
     commit-message: { prefix: chore, include: scope }

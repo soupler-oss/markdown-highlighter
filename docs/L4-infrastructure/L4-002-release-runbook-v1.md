@@ -6,9 +6,9 @@
 | Document ID | L4-002-release-runbook-v1 |
 | Layer | L4 — Infrastructure & Deployment |
 | Status | Final |
-| Version | v2 |
+| Version | v3 |
 | Created | 2026-12-29 |
-| Last Updated | 2026-12-29 |
+| Last Updated | 2026-12-30 |
 | Owner | Soupler |
 | Reviewers | Soupler |
 | Copyright | © 2026 Soupler |
@@ -52,7 +52,7 @@ On the Marketplace, never choose **Remove**: the extension's name could never be
 - The workflow signs in with Trusted Publishing, so no token is stored. The policy is on the publisher's **Trusted Publishing** tab: owner `soupler-oss`, repository `markdown-highlighter`, workflow `release.yml`, no environment. Renaming the workflow file breaks it.
 - If publishing fails, fix the cause and re-run the failed job. The `.vsix` attached to the release can also be uploaded by hand on the publisher page.
 
-⚠️ GAP: 0.1.0 was uploaded by hand, so automatic publishing is unproven until the next release.
+0.1.0 was uploaded by hand. 0.1.1 was the first version the workflow published.
 
 ## Related documents
 
@@ -65,5 +65,6 @@ On the Marketplace, never choose **Remove**: the extension's name could never be
 
 | Version | Date | Author | Summary of changes |
 |---|---|---|---|
+| v3 | 2026-12-30 | Soupler | Automatic publishing confirmed with 0.1.1. |
 | v2 | 2026-12-29 | Soupler | Publishing to the VS Code Marketplace, by hand for 0.1.0 and by the workflow from now on. |
 | v1 | 2026-12-29 | Soupler | First version, written with release 0.1.0. |
