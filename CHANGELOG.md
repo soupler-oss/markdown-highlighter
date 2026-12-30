@@ -4,6 +4,9 @@ All notable changes to Markdown Highlighter are recorded here.
 
 ## [Unreleased]
 
+### Changed
+- For contributors: Dependabot no longer suggests new major versions of `@types/node` and `@vscode/test-electron` while the project uses Node 22, and the release runbook records that automatic publishing works.
+
 ## [0.1.1]
 
 ### Added
