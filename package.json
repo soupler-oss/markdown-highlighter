@@ -117,9 +117,9 @@
     "package": "pnpm build && vsce package --no-dependencies --baseImagesUrl https://raw.githubusercontent.com/soupler-oss/markdown-highlighter/main --baseContentUrl https://github.com/soupler-oss/markdown-highlighter/blob/main -o markdown-highlighter.vsix"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "@types/vscode": "^1.100.0",
-    "@vscode/test-electron": "^3.1.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
     "dompurify": "^3.5.2",
     "esbuild": "^0.28.2",
